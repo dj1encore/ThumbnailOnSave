@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
+  <name>ThumbnailOnSave</name>
+  <description>Automatically writes a white-background thumbnail into every .FCStd file on save: the TechDraw page for drawing files, an isometric view for models. Fixes the black or blank thumbnails that FreeCAD's built-in capture leaves on drawing-only documents.</description>
+  <version>1.0.0</version>
+  <date>2026-12-07</date>
+  <maintainer email="34314341+dj1encore@users.noreply.github.com">David Marshall</maintainer>
+  <author email="34314341+dj1encore@users.noreply.github.com">David Marshall</author>
+  <license file="LICENSE-Code">LGPL-2.1-or-later</license>
+  <license file="LICENSE-Assets">CC-BY-SA-4.0</license>
+  <url type="repository" branch="main">https://github.com/dj1encore/ThumbnailOnSave</url>
+  <url type="readme">https://raw.githubusercontent.com/dj1encore/ThumbnailOnSave/main/README.md</url>
+  <url type="bugtracker">https://github.com/dj1encore/ThumbnailOnSave/issues</url>
+  <icon>freecad/thumbnailonsave/resources/icons/ThumbnailOnSave.svg</icon>
+  <freecadmin>1.1.0</freecadmin>
+  <pythonmin>3.11</pythonmin>
+  <tag>thumbnail</tag>
+  <tag>TechDraw</tag>
+  <tag>drawing</tag>
+  <tag>Explorer</tag>
+  <tag>FCStd</tag>
+  <content>
+    <other>
+      <name>ThumbnailOnSave</name>
+      <description>Hooks document saves and rewrites only thumbnails/Thumbnail.png. Adds a Tools menu toggle; does not add a workbench.</description>
+      <subdirectory>./</subdirectory>
+      <icon>freecad/thumbnailonsave/resources/icons/ThumbnailOnSave.svg</icon>
+    </other>
+  </content>
+</package>

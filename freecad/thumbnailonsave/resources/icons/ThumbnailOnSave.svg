@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ThumbnailOnSave">
+  <!-- document -->
+  <path fill="#f4f7fb" stroke="#2c3e50" stroke-width="4" stroke-linejoin="round"
+        d="M22 14h58l26 26v70a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z"/>
+  <path fill="#d9e2ec" stroke="#2c3e50" stroke-width="4" stroke-linejoin="round"
+        d="M80 14v18a8 8 0 0 0 8 8h20"/>
+  <!-- white preview square -->
+  <rect x="28" y="48" width="72" height="56" rx="4" fill="#ffffff" stroke="#2c3e50" stroke-width="3"/>
+  <!-- isometric box -->
+  <g stroke="#2c3e50" stroke-width="2.2" stroke-linejoin="round">
+    <polygon fill="#7f8c9a" points="64,58 86,70 64,82 42,70"/>
+    <polygon fill="#95a5b4" points="42,70 64,82 64,98 42,86"/>
+    <polygon fill="#5d6d7a" points="64,82 86,70 86,86 64,98"/>
+  </g>
+</svg>
