@@ -1,0 +1,47 @@
+name: Decode documentation PNGs
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Decode base64-stored PNGs and remove this workflow
+        run: |
+          python3 <<'PY'
+          import base64, pathlib
+          root = pathlib.Path('docs/images')
+          for p in sorted(root.glob('*.png')):
+              data = p.read_bytes()
+              if data.startswith(b'\x89PNG\r\n\x1a\n'):
+                  print('already png', p)
+                  continue
+              try:
+                  raw = base64.b64decode(data, validate=False)
+              except Exception as exc:
+                  print('skip', p, exc)
+                  continue
+              if raw.startswith(b'\x89PNG\r\n\x1a\n'):
+                  p.write_bytes(raw)
+                  print('decoded', p, len(data), '->', len(raw))
+              else:
+                  print('not a png after decode', p)
+          PY
+          rm -f .github/workflows/decode-pngs.yml
+          git config user.name "David Marshall"
+          git config user.email "34314341+dj1encore@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo nothing to commit
+          else
+            git commit -m "Store documentation screenshots as binary PNGs"
+            git push
+          fi
